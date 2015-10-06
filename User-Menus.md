@@ -1,0 +1,18 @@
+The method to readd the logout button, and have it do the logout has changed quite a lot over successive versions.
+
+This approach applies to 5.0.d.
+
+You need to create a patched version of Aikau in order to replace the LogoutService.
+
+The LogoutService subscribes to the logout event - this is set up in several places so it's not very practical to create a new service subscribing to the event.
+
+The new LogoutService then needs to pass the logout destination and parameters to the Surf logout servlet (now called via POST - previously via GET)
+
+Ideally it would be possible to set the LogoutService parameters via configuration however, as it's necessary to rebuild the jar anyway, this is being done using filtering in the maven run.
+
+To add the logout item to the menu is more straight forward.
+
+See share-amp/.../site-webscripts/org/wrighting/alfresco/usermenu/share-header.get.js
+This is referenced from site-data/extensions/custom-logout.js
+
+This script also removes the Change Password link - you might like to have it point to the Change Password page for your infrastructure. (The Change Password tab on the user profile is still enabled but shouldn't be)
