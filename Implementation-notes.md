@@ -8,3 +8,9 @@ The problem is that the CAS filters need to be applied before the Alfresco filte
 
 This wouldn't be difficult to remedy, as the order of web-fragments can be defined, but would require some refactoring of the authentication components in Share (and Repo).
 
+## share-config-custom.xml
+
+See ./share-amp/src/main/resources/META-INF/share-config-custom.xml
+
+This is reasonably well documented elsewhere however you may notice that the connector class is not what you expect. This is due to a bug see [this JIRA](https://issues.alfresco.com/jira/browse/ALF-21367).
+This is the purpose of the SlingshotAlfrescoConnector class.
