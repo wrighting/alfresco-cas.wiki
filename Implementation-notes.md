@@ -1,6 +1,6 @@
-#Filter Configuration#
+## Filter Configuration
 
-The CAS filters are defined by editing the Share web.xml file (and Repo web.xml although that may not be necessary depending on whether you want to enable SSO access to the repo or if the share proxy access is sufficient).
+The CAS filters are defined by editing the Share web.xml file.
 
 A better solution would be to use a web-fragment.xml file (e.g. in filtered/META-INF) and this does work to some extent however there is one problem.
 
