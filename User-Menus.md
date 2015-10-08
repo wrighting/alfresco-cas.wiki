@@ -25,6 +25,14 @@ The LogoutService subscribes to the logout event - this is set up in several pla
 
 The new LogoutService then needs to pass the logout destination and parameters to the Surf logout servlet (now called via POST - previously via GET)
 
+An interesting point to note is that CoreXhr.serviceXhr will by default set the headers to be
+
+    { "Content-Type": "application/json" }
+
+This is different from dojo/request/xhr and without changing it the request parameters will not be processed. The correct value is:
+
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+
 Ideally it would be possible to set the LogoutService parameters via configuration however, as it's necessary to rebuild the jar anyway, this is being done using filtering in the maven run.
 
 ### Modify Share (java)
