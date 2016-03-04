@@ -15,7 +15,11 @@ This script also removes the Change Password link - you might like to have it po
 
 After logging out of Share you need to logout of CAS as well otherwise when you return to the page CAS will automatically log you in again.
 
-There are two possible approaches:
+There are three possible approaches:
+
+### Override the LogoutService
+
+By replacing the alfresco/services/LogoutService with our own implementation it is possible to change the destination of the logout request and thus logout successfully
 
 ### Modify Aikau (javascript)
 
