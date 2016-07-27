@@ -8,6 +8,11 @@ The problem is that the CAS filters need to be applied before the Alfresco filte
 
 This wouldn't be difficult to remedy, as the order of web-fragments can be defined, but would require some refactoring of the authentication components in Share (and Repo).
 
+### Why filter order is important for deep linking
+
+It's complicated but trying to put it as simply as possible the login page is, one of a number of, a special cases in the SSOAuthenticationFilter which means that you can get away with the login page as your CAS service parameter because the Filter passes the request straight on (to the CAS Filter, which logs you in) but if you try to use a normal link then you end up in a redirect loop.
+Somewhere along the line, it must be in SlingshotPageView.buildLoginRedirectURL, the session parameters which tell the login page where to go are cleared, then there's an additional round of redirects which means you end up in the wrong place.
+
 ## share-config-custom.xml
 
 See ./share-amp/src/main/resources/META-INF/share-config-custom.xml
